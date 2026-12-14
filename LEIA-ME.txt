@@ -1,0 +1,9 @@
+KAUSTH - como gerar o VST3 (precisa de um PC ou só do navegador)
+1. Crie uma conta em github.com e um repositório novo.
+2. Envie todo o conteúdo desta pasta, incluindo a pasta .github
+   (se ela não subir: Add file > Create new file > .github/workflows/build.yml e cole o conteúdo).
+3. Abra a aba Actions > Build Kausth e espere ficar verde.
+4. Baixe o arquivo Kausth-VST3 e copie a pasta Kausth.vst3 para
+   C:\Program Files\Common Files\VST3
+5. No FL Studio: Options > Manage plugins > Find installed plugins. Marque o Kausth.
+Obs.: o JUCE tem licença própria; confira os termos em juce.com antes de vender o plugin.
