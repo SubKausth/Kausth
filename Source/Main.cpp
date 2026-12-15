@@ -311,7 +311,8 @@ struct Editor : AudioProcessorEditor, Timer {
     addChildComponent(irBtn); addAndMakeVisible(colBtn);
     irBtn.onClick=[this]{ pick("Impulse response","*.wav;*.aif;*.aiff",false,[this](File f){ k.state.state.setProperty("irfile",f.getFullPathName(),nullptr); k.set(61,3); k.loadedIr=-1; }); };
     colBtn.onClick=[this]{ auto p_=std::make_unique<Picker>(); p_->setCurrentColour(accent,dontSendNotification);
-      p_->f=[safe=Component::SafePointer<Editor>(this)](Colour col){ if(safe){ safe->k.state.state.setProperty("col",col.toString(),nullptr); safe->applyColour(); } };
+      Component::SafePointer<Editor> safe(this);
+      p_->f=[safe](Colour col){ if(safe){ safe->k.state.state.setProperty("col",col.toString(),nullptr); safe->applyColour(); } };
       CallOutBox::launchAsynchronously(std::move(p_),colBtn.getBounds(),this); };
     fillPresets(); layoutAll(); applyColour(); loadSkin(); setSize(1000,740); show(0); startTimerHz(30);
   }
